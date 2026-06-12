@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardio.AI - Heart Disease Prediction & Chatbot</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-btn">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <span>CARDIO<span class="highlight">.AI</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-target="landing-view">Showcase</a></li>
+                <li><a href="#" class="nav-link" data-target="patient-view" id="nav-patient-link">Patient Portal</a></li>
+                <li><a href="#" class="nav-link" data-target="doctor-view" id="nav-doctor-link">Doctor Portal</a></li>
+            </ul>
+            <div class="nav-auth">
+                <div class="user-badge hidden" id="user-profile-badge">
+                    <span class="role-badge patient-badge" id="user-role-text">Patient</span>
+                    <span class="user-email" id="user-email-text">patient@cardio.ai</span>
+                    <button class="icon-btn logout-btn" id="logout-btn" title="Log Out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+                <button class="cta-btn secondary" id="login-modal-trigger">
+                    <i class="fa-solid fa-user-md"></i> Login / Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        
+        <!-- SECTION 1: Presentation Landing Page & Showcase -->
+        <section id="landing-view" class="view-section active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-text">
+                    <div class="glow-tag">
+                        <i class="fa-solid fa-atom"></i> AI-Powered Cardiac Diagnostics
+                    </div>
+                    <h1>Empowering Hearts through <span class="gradient-text">Advanced Intelligence</span></h1>
+                    <p class="hero-desc">
+                        A high-fidelity simulation showcasing deep vision transformer classification of heart anomalies and contextual medical chatbot consultations.
+                    </p>
+                    <div class="hero-ctas">
+                        <button class="cta-btn primary" id="launch-patient-cta">
+                            <i class="fa-solid fa-notes-medical"></i> Patient Screening
+                        </button>
+                        <button class="cta-btn secondary" id="launch-doctor-cta">
+                            <i class="fa-solid fa-clipboard-user"></i> Doctor Triage View
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-graphic">
+                    <div class="waveform-container">
+                        <!-- Neon Heartbeat Pulse SVG -->
+                        <svg class="heartbeat-svg" viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg">
+                            <path class="heartbeat-grid" d="M0,75 L500,75 M0,25 L500,25 M0,125 L500,125" stroke="#1e293b" stroke-dasharray="5,5" stroke-width="1"/>
+                            <path class="heartbeat-line" d="M0,75 L120,75 L130,55 L140,95 L145,75 L170,75 L180,25 L195,145 L205,75 L240,75 L250,60 L260,90 L265,75 L330,75 L340,15 L360,135 L375,75 L400,75 L410,65 L420,85 L425,75 L500,75" fill="none" stroke="url(#cardioGlow)" stroke-width="3"/>
+                            <defs>
+                                <linearGradient id="cardioGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#ff3366" />
+                                    <stop offset="50%" stop-color="#00f2fe" />
+                                    <stop offset="100%" stop-color="#ff3366" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="pulse-glow-circle"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: Patient Portal Dashboard -->
+        <section id="patient-view" class="view-section">
+            <div class="dashboard-header-banner">
+                <div class="header-banner-left">
+                    <h2>Patient Diagnostics Dashboard</h2>
+                    <p>Load medical scans, execute AI predictions, and consult the medical chatbot assistant.</p>
+                </div>
+                <div class="header-banner-right">
+                    <div class="session-stat-badge">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>AI Engine: <strong id="active-image-model-label">ViT</strong></span>
+                    </div>
+                    <div class="session-stat-badge">
+                        <i class="fa-solid fa-comment-medical"></i>
+                        <span>Chatbot: <strong id="active-chat-model-label">BioGPT</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Dashboard Grid -->
+            <div class="grid-layout cols-2 dashboard-grid">
+                
+                <!-- Left Panel: Upload and Results -->
+                <div class="dashboard-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-microscope text-crimson"></i> AI Cardiac Diagnostics Scan</h3>
+                    </div>
+
+                    <!-- Step 1: Select Type & Upload -->
+                    <div class="upload-control-group">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-age">Age (Years)</label>
+                                <input type="number" id="patient-age" class="glass-select" min="1" max="120" value="45" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-gender">Gender</label>
+                                <select id="patient-gender" class="glass-select">
+                                    <option value="Male" selected>Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-height">Height (cm)</label>
+                                <input type="number" id="patient-height" class="glass-select" min="30" max="280" value="175" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-weight">Weight (kg)</label>
+                                <input type="number" id="patient-weight" class="glass-select" min="5" max="400" value="75" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-blood-group">Blood Group</label>
+                                <select id="patient-blood-group" class="glass-select">
+                                    <option value="A+" selected>A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-scan-category">Select Modality Type</label>
+                                <select id="patient-scan-category" class="glass-select">
+                                    <option value="ECG" selected>ECG (Electrocardiogram)</option>
+                                    <option value="Chest X-ray">Chest X-ray</option>
+                                    <option value="Cardiac MRI">Cardiac MRI</option>
+                                    <option value="CT Scan">CT Scan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Pre-loaded Samples for testing -->
+                        <div class="samples-row">
+                            <span class="samples-label">Use Simulation Samples:</span>
+                            <button class="sample-load-btn" data-category="ECG" data-file="sample_ecg.png">
+                                <i class="fa-solid fa-heart-circle-bolt"></i> Sample ECG
+                            </button>
+                            <button class="sample-load-btn" data-category="Chest X-ray" data-file="sample_xray.png">
+                                <i class="fa-solid fa-lungs"></i> Sample X-ray
+                            </button>
+                            <button class="sample-load-btn" data-category="Cardiac MRI" data-file="sample_mri.png">
+                                <i class="fa-solid fa-circle-dot"></i> Sample MRI
+                            </button>
+                        </div>
+
+                        <!-- Drag and Drop Zone -->
+                        <div class="drag-drop-zone" id="image-drag-zone">
+                            <input type="file" id="patient-file-input" accept="image/*" class="hidden-file-input">
+                            <div class="drag-drop-content">
+                                <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                                <p class="drag-title">Drag & drop medical image here</p>
+                                <p class="drag-subtitle">Supports PNG, JPG, JPEG (Max 10MB)</p>
+                                <button class="cta-btn secondary mini" id="browse-files-btn">Browse Files</button>
+                            </div>
+                            <!-- Uploaded image preview -->
+                            <div class="image-preview-container hidden" id="preview-container">
+                                <img src="" alt="Medical Scan Preview" id="uploaded-scan-image">
+                                <canvas class="heatmap-canvas" id="attention-heatmap-canvas"></canvas>
+                                <div class="scanning-overlay hidden" id="scanning-laser">
+                                    <div class="laser-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trigger Scanning -->
+                    <button class="cta-btn primary full-width margin-v-15 disabled" id="run-prediction-btn" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Diagnosis Inference
+                    </button>
+
+                    <!-- Scanning Progress Bar -->
+                    <div class="scanning-progress-container hidden" id="progress-container">
+                        <div class="progress-details">
+                            <span class="status-message" id="progress-status-text">Initializing parameters...</span>
+                            <span class="percentage" id="progress-percentage-text">0%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Outcomes -->
+                    <div class="prediction-results-box hidden" id="prediction-results-card">
+                        <div class="results-title-row">
+                            <h4>AI CLASSIFICATION RESULTS</h4>
+                            <span class="badge normal-badge" id="result-status-badge">Normal</span>
+                        </div>
+                        
+                        <div class="patient-result-meta-row" id="result-patient-meta-text" style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; line-height: 1.4;">
+                            Age: - | Gender: - | Height: - cm | Weight: - kg | Blood Group: - <br>
+                            Submitted: -
+                        </div>
+                        
+                        <div class="result-metric-grid">
+                            <div class="metric-progress-item">
+                                <div class="metric-progress-header">
+                                    <span>Cardiology Disease Risk Probability</span>
+                                    <span class="risk-prob-text" id="result-prob-text">0.0%</span>
+                                </div>
+                                <div class="metric-bar-track">
+                                    <div class="metric-bar-fill" id="result-prob-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="anomalies-list-container">
+                            <h5>Identified Anomaly Signature Weights</h5>
+                            <div class="anomalies-chips" id="result-anomalies-chips">
+                                <span class="anomaly-chip">None</span>
+                            </div>
+                        </div>
+
+                        <div class="heatmap-toggles-container">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-heatmap-check" checked>
+                                <span class="slider-toggle"></span>
+                                <span class="toggle-label"><i class="fa-solid fa-circle-radiation"></i> Overlay Vision Transformer Attention Heatmap</span>
+                            </label>
+                        </div>
+
+                        <div class="alert-box warning-alert">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <strong>Clinical Warning:</strong> Preliminary AI classification is for screening verification only. Complete the chatbot dialogue or obtain clinician verification.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Contextual Chatbot -->
+                <div class="dashboard-panel chat-panel flex-column">
+                    <div class="panel-header chat-header">
+                        <div class="chat-header-title">
+                            <i class="fa-solid fa-comment-medical text-cyan"></i>
+                            <div>
+                                <h3 id="chat-bot-title">BioGPT Chatbot</h3>
+                                <p class="chat-subtitle">Contextually linked to your diagnostic scans</p>
+                            </div>
+                        </div>
+                        <span class="active-badge animate-pulse"><i class="fa-solid fa-circle"></i> Online</span>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="chat-messages-container" id="chat-messages-box">
+                        <div class="message bot-message">
+                            <div class="message-sender"><i class="fa-solid fa-robot"></i> System AI</div>
+                            <div class="message-text">
+                                Hello, I am your Cardio.AI virtual clinician. Please upload a medical scan or ECG, and run the diagnosis prediction. Once complete, I will automatically ingest the findings and help answer your clinical queries.
+                            </div>
+                            <div class="message-time">10:00 AM</div>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Suggestion Chips -->
+                    <div class="prompt-suggestions" id="prompt-suggestions-box">
+                        <button class="prompt-chip" data-prompt="Explain my diagnosis results.">Explain Results</button>
+                        <button class="prompt-chip" data-prompt="What are the essential precautions for heart disease?">Precautions</button>
+                        <button class="prompt-chip" data-prompt="What is a recommended cardiovascular diet?">Cardio Diet</button>
+                        <button class="prompt-chip" data-prompt="Should I schedule an immediate doctor consultation?">Next Steps</button>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-row">
+                        <textarea class="chat-text-input" id="chat-query-input" placeholder="Ask about symptoms, precautions, diet, or predictions..." rows="1"></textarea>
+                        <button class="chat-send-btn" id="chat-send-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Full Width Section: Patient Historical Submissions -->
+            <div class="section-container wide-container margin-t-25">
+                <div class="panel-header inline-header">
+                    <h3><i class="fa-solid fa-file-medical-alt text-crimson"></i> Patient Screening Reports & History</h3>
+                    <button class="cta-btn secondary mini" id="refresh-history-btn">
+                        <i class="fa-solid fa-rotate"></i> Sync Records
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Scan Reference ID</th>
+                                <th>Modality Type</th>
+                                <th>Submission Date & Time</th>
+                                <th>Model Configuration</th>
+                                <th>Risk Probability</th>
+                                <th>Triage Status</th>
+                                <th>Attending Clinician</th>
+                                <th>Available Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-history-tbody">
+                            <tr>
+                                <td colspan="8" class="text-center">No diagnostic history records found. Upload a scan and run prediction.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: Doctor Dashboard Portal -->
+        <section id="doctor-view" class="view-section">
+            <div class="dashboard-header-banner doctor-banner">
+                <div class="header-banner-left">
+                    <h2>Cardiology Practitioner Triage Portal</h2>
+                    <p>Review incoming patient AI scans, examine conversational chat transcripts, and authenticate official diagnostic sign-offs.</p>
+                </div>
+                <div class="header-banner-right">
+                    <span class="doctor-badge-status"><i class="fa-solid fa-id-card-clip"></i> Attending Doctor Account</span>
+                </div>
+            </div>
+
+            <!-- Main Doctor Dashboard Layout -->
+            <div class="doctor-portal-layout">
+                
+                <!-- Left Sidebar: Patient Queue -->
+                <div class="doctor-queue-panel">
+                    <div class="queue-header">
+                        <h4>Patient Submissions Queue</h4>
+                        <span class="queue-count-badge" id="queue-count-lbl">0 Cases</span>
+                    </div>
+                    <div class="queue-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search by name, reference..." id="queue-search-input">
+                    </div>
+                    <div class="queue-list" id="doctor-queue-list">
+                        <!-- Queue items rendered dynamically -->
+                        <div class="queue-loading">Loading patient logs...</div>
+                    </div>
+                </div>
+
+                <!-- Right Main Panel: Report Review & Sign-Off -->
+                <div class="doctor-review-panel" id="doctor-review-details">
+                    <div class="no-selection-state" id="queue-no-selection">
+                        <i class="fa-solid fa-user-check text-cyan"></i>
+                        <h3>No Patient Selected</h3>
+                        <p>Select a patient screening file from the triage list on the left to begin audit review and clinical sign-off.</p>
+                    </div>
+
+                    <div class="review-details-container hidden" id="queue-active-review">
+                        
+                        <!-- Demographics Header -->
+                        <div class="review-meta-header">
+                            <div class="patient-title">
+                                <h3 id="doc-patient-name">John Doe</h3>
+                                <span class="patient-demographics" id="doc-patient-details">Age: - | Gender: - | Height: - cm | Weight: - kg | Blood Group: - | Submitted: -</span>
+                            </div>
+                            <div class="report-ref-badge" id="doc-report-ref">REF-REP102</div>
+                        </div>
+
+                        <!-- Review Layout Rows -->
+                        <div class="review-content-grid">
+                            
+                            <!-- Diagnostic Visual -->
+                            <div class="review-col-visual">
+                                <div class="visual-card-title">Uploaded Modality Imaging</div>
+                                <div class="doctor-image-wrapper">
+                                    <img src="" id="doc-imaging-preview" alt="Patient Cardiac Scan">
+                                    <canvas id="doc-heatmap-canvas" class="heatmap-canvas"></canvas>
+                                </div>
+                                <div class="visual-toggles">
+                                    <button class="cta-btn secondary mini" id="doc-toggle-heatmap">
+                                        <i class="fa-solid fa-eye-slash"></i> Toggle Attention Grid
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Diagnostic Metrics & AI Logs -->
+                            <div class="review-col-metrics">
+                                <div class="visual-card-title">AI Inference Analysis</div>
+                                <table class="compact-info-table">
+                                    <tr>
+                                        <td><strong>AI Classification:</strong></td>
+                                        <td id="doc-ai-classification"><span class="badge disease-badge">Heart Disease Detected</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Calculated Risk index:</strong></td>
+                                        <td id="doc-ai-probability">84.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Model Engine:</strong></td>
+                                        <td id="doc-ai-model">ViT (Vision Transformer)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Identified Anomalies:</strong></td>
+                                        <td id="doc-ai-anomalies">Arrhythmia, Myocardial Infarction</td>
+                                    </tr>
+                                </table>
+
+                                <!-- Chatbot Conversation Log Summary -->
+                                <div class="chatbot-audit-log">
+                                    <div class="audit-title"><i class="fa-solid fa-clock-rotate-left"></i> Screening Assistant Conversation Log</div>
+                                    <div class="audit-messages-list" id="doc-chat-audit-history">
+                                        <!-- Dialog logs will populate here -->
+                                        <div class="empty-audit-log">No chatbot dialogue records for this session.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Doctor Approval Portal -->
+                        <div class="doctor-approval-portal-box">
+                            <h4><i class="fa-solid fa-signature text-crimson"></i> Attending Clinical Evaluation & Authentication</h4>
+                            
+                            <div class="form-row margin-v-15">
+                                <div class="form-group cols-6">
+                                    <label for="doc-notes-input">Clinical Comments & Care Directives</label>
+                                    <textarea id="doc-notes-input" placeholder="Type diagnostic verification notes, medication alterations, lifestyle directives..." rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="approval-controls-row">
+                                <div class="control-pair">
+                                    <label>Attend Signature Diagnosis</label>
+                                    <div class="toggle-buttons-group">
+                                        <button class="toggle-option-btn active" id="btn-diag-confirm" data-val="Heart Disease Detected">Confirm Disease Detected</button>
+                                        <button class="toggle-option-btn" id="btn-diag-overrule" data-val="Normal">Overrule to Normal</button>
+                                    </div>
+                                </div>
+
+                                <div class="control-pair">
+                                    <label>Practitioner Custom Risk: <strong id="doc-custom-risk-lbl">84%</strong></label>
+                                    <div class="slider-wrapper">
+                                        <input type="range" min="0" max="100" value="84" class="custom-slider" id="doc-risk-slider">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="signoff-actions">
+                                <button class="cta-btn primary" id="btn-doctor-submit-signoff">
+                                    <i class="fa-solid fa-file-signature"></i> Finalize Report & Digitally Sign Off
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AUTHENTICATION DIALOG MODAL -->
+    <div class="modal-overlay hidden" id="auth-modal">
+        <div class="glass-modal">
+            <button class="close-modal-btn" id="close-auth-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <i class="fa-solid fa-heart-pulse text-crimson animate-pulse"></i>
+                <h3>Sign In to Cardio.AI</h3>
+                <p>Toggle credentials or click pre-configured profiles for quick diagnostic simulation.</p>
+            </div>
+            
+            <div class="role-selector-tab">
+                <button class="tab-btn active" id="tab-patient-select" data-role="patient">Patient Portal</button>
+                <button class="tab-btn" id="tab-doctor-select" data-role="doctor">Clinician Portal</button>
+            </div>
+
+            <!-- Quick fill options -->
+            <div class="quick-fill-section">
+                <span>Quick Fill Mock Accounts:</span>
+                <div class="quick-chips">
+                    <button class="quick-fill-chip" id="quick-fill-patient">
+                        <i class="fa-solid fa-user"></i> Patient
+                    </button>
+                    <button class="quick-fill-chip" id="quick-fill-doctor">
+                        <i class="fa-solid fa-user-md"></i> Doctor
+                    </button>
+                </div>
+            </div>
+
+            <form class="modal-form" id="auth-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" placeholder="patient@cardio.ai" value="patient@cardio.ai" required>
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" value="password123" required>
+                </div>
+
+                <div class="form-row flex-between font-sm">
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span> Remember session
+                    </label>
+                    <a href="#" class="forgot-pass-link text-cyan">Forgot credentials?</a>
+                </div>
+
+                <button class="cta-btn primary full-width margin-t-15" id="auth-submit-btn">
+                    Access Portal Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM TOAST -->
+    <div class="toast-notification hidden" id="toast-notify">
+        <div class="toast-content">
+            <i class="fa-solid fa-info-circle toast-icon" id="toast-icon"></i>
+            <div class="toast-message-body">
+                <strong id="toast-title">Notification</strong>
+                <p id="toast-message">Task updated successfully.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
